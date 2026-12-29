@@ -3,6 +3,9 @@
 ## Opis
 Projekt prognozuje dzienną produkcję energii z paneli fotowoltaicznych i dzienne zużycie energii w domu ogrzewanym pompą ciepła. Wykorzystuje ponad sześć lat danych z rzeczywistej instalacji, dane pogodowe i odczyty z faktur. Wynikiem jest lokalne API oraz aplikacja, która pokazuje historię i prognozę na najbliższe dni.
 
+### Demo online
+**[Otwórz demo aplikacji](https://energia-pv-demo.streamlit.app)** w przeglądarce, bez instalacji i logowania. Po dłuższej przerwie demo usypia. Trzeba wtedy kliknąć przycisk wybudzenia i poczekać około minuty.
+
 ### Filmy z działania aplikacji
 Kliknięcie obrazka otwiera film w przeglądarce, bez pobierania.
 
