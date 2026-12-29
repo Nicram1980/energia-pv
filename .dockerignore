@@ -1,0 +1,12 @@
+**
+!requirements-api.txt
+!config/**
+!src/**
+!api/**
+!models/*.joblib
+!models/metadata.json
+!data/processed/cechy_dzienne.csv
+!data/processed/blad_horyzont.csv
+!data/processed/wplyw_nastaw.csv
+!data/processed/oddanie.json
+**/__pycache__

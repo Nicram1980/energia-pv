@@ -1,0 +1,62 @@
+{
+  "1": {
+    "oddanie": {
+      "testow": 12,
+      "blad_wzgledny_proc": 11.7,
+      "rok_temu_proc": 6.6,
+      "w_zakresie": 9
+    },
+    "produkcja": {
+      "testow": 12,
+      "blad_wzgledny_proc": 6.3,
+      "rok_temu_proc": 5.2,
+      "w_zakresie": 11
+    },
+    "zuzycie": {
+      "testow": 12,
+      "blad_wzgledny_proc": 8.9,
+      "rok_temu_proc": 6.9,
+      "w_zakresie": 10
+    }
+  },
+  "3": {
+    "oddanie": {
+      "testow": 10,
+      "blad_wzgledny_proc": 7.5,
+      "rok_temu_proc": 3.1,
+      "w_zakresie": 8
+    },
+    "produkcja": {
+      "testow": 10,
+      "blad_wzgledny_proc": 4.3,
+      "rok_temu_proc": 1.8,
+      "w_zakresie": 10
+    },
+    "zuzycie": {
+      "testow": 10,
+      "blad_wzgledny_proc": 5.3,
+      "rok_temu_proc": 5.5,
+      "w_zakresie": 9
+    }
+  },
+  "12": {
+    "oddanie": {
+      "testow": 1,
+      "blad_wzgledny_proc": 5.3,
+      "rok_temu_proc": 1.3,
+      "w_zakresie": 1
+    },
+    "produkcja": {
+      "testow": 1,
+      "blad_wzgledny_proc": 2.9,
+      "rok_temu_proc": 1.2,
+      "w_zakresie": 1
+    },
+    "zuzycie": {
+      "testow": 1,
+      "blad_wzgledny_proc": 0.6,
+      "rok_temu_proc": 1.0,
+      "w_zakresie": 1
+    }
+  }
+}

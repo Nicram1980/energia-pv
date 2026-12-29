@@ -1,0 +1,63 @@
+{
+  "produkcja": {
+    "algorytm": "Boosting",
+    "cel": "sma_kwh",
+    "cechy": [
+      "slonce_kwh_m2",
+      "slonce_max_wm2",
+      "godziny_slonca",
+      "zachmurzenie_proc",
+      "temperatura_c",
+      "opady_mm",
+      "pokrywa_sniegu_m",
+      "rok_sin",
+      "rok_cos",
+      "lata_pracy",
+      "slonce_x_lata"
+    ],
+    "dni_nauki": 2318,
+    "dane_od": "2020-06-30",
+    "dane_do": "2026-12-27",
+    "random_state": 42,
+    "MAE_ostatni_rok": 1.78
+  },
+  "zuzycie_jutro": {
+    "algorytm": "Średnia z trzech",
+    "cel": "zuzycie_kwh",
+    "cechy": [
+      "stopnie_ponizej_15",
+      "stopnie_wczoraj",
+      "temperatura_c",
+      "slonce_kwh_m2",
+      "wolne",
+      "rok_sin",
+      "rok_cos",
+      "zuzycie_wczoraj",
+      "zuzycie_tydzien_temu",
+      "zuzycie_srednia_7"
+    ],
+    "dni_nauki": 763,
+    "dane_od": "2024-11-25",
+    "dane_do": "2026-12-27",
+    "random_state": 42,
+    "MAE_ostatni_rok": 2.68
+  },
+  "zuzycie_pogoda": {
+    "algorytm": "Regresja (Ridge)",
+    "cel": "zuzycie_kwh",
+    "cechy": [
+      "stopnie_ponizej_15",
+      "stopnie_wczoraj",
+      "temperatura_c",
+      "slonce_kwh_m2",
+      "wolne",
+      "rok_sin",
+      "rok_cos"
+    ],
+    "dni_nauki": 770,
+    "dane_od": "2024-11-18",
+    "dane_do": "2026-12-27",
+    "random_state": 42,
+    "MAE_ostatni_rok": 2.68
+  }
+}

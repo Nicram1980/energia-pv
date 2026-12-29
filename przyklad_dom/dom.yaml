@@ -1,0 +1,7 @@
+# Opis instalacji. Skopiuj folder pod nazwą moj_dom i wpisz własne wartości.
+szerokosc: 52.23          # szerokość geograficzna (przykład: Warszawa)
+dlugosc: 21.01            # długość geograficzna
+strefa: Europe/Warsaw
+kat_paneli: 35            # nachylenie paneli [stopnie]
+polacie:                  # azymut: -90 wschód, 0 południe, 90 zachód
+  - {azymut: 0, panele: 20}
