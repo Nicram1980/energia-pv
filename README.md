@@ -6,6 +6,11 @@ Projekt prognozuje dzienną produkcję energii z paneli fotowoltaicznych i dzien
 ### Demo online
 **[Otwórz demo aplikacji](https://energia-pv-demo.streamlit.app)** w przeglądarce, bez instalacji i logowania. Po dłuższej przerwie demo usypia. Trzeba wtedy kliknąć przycisk wybudzenia i poczekać około minuty.
 
+### Prezentacja
+**[Otwórz prezentację](https://nicram1980.github.io/energia-pv/prezentacja.html)** (16 slajdów) w przeglądarce, bez pobierania i logowania. Slajdy zmienia się strzałkami na klawiaturze, kliknięciem lub przesunięciem palcem, a klawisz F włącza pełny ekran. Dostępna jest też [wersja PDF](https://nicram1980.github.io/energia-pv/prezentacja.pdf).
+
+[<img src="docs/prezentacja.jpg" alt="Pierwszy slajd prezentacji" width="480">](https://nicram1980.github.io/energia-pv/prezentacja.html)
+
 ### Filmy z działania aplikacji
 Kliknięcie obrazka otwiera film w przeglądarce, bez pobierania.
 

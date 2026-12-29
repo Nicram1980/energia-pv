@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prognoza energii w domu: prezentacja</title>
+<style>
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(czcionki/spacegrotesk-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(czcionki/spacegrotesk-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(czcionki/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(czcionki/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(czcionki/inter-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(czcionki/inter-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(czcionki/jetbrainsmono-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(czcionki/jetbrainsmono-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+*{box-sizing:border-box}
+h1,h2,h3,p,ul{margin:0}
+
+:root{--ink:#17263A;--soft:#46525F;--paper:#F8F6F0;--sand:#ECE7DA;--sun:#E08A1E;--sunink:#9A5200;--use:#2E6C9E;--grey:#A7ADB3;--line:#D5CFC0}
+body{font-family:'Inter',Arial,sans-serif;color:var(--soft)}
+section{background:var(--paper);padding:112px 128px 160px;display:flex;flex-direction:column;gap:36px}
+section.sand{background:var(--sand)}
+section.dark{background:var(--ink);color:#C9D3DD}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--ink);line-height:1.1}
+h1{font-size:96px;font-weight:600}
+h2{font-size:60px;font-weight:600}
+h3{font-size:36px;font-weight:600}
+p,li{font-size:32px;line-height:1.4}
+.dark h1,.dark h2,.dark h3{color:#F8F6F0}
+.lead{font-size:36px;line-height:1.35;color:var(--soft)}
+.dark .lead{color:#C9D3DD}
+.small{font-size:26px;line-height:1.4}
+.foot{position:absolute;left:1692px;bottom:64px;width:100px;font-size:24px;text-align:right;color:#6B737B}
+.row{display:flex;gap:48px}
+.col{flex:1;display:flex;flex-direction:column;gap:20px}
+.card{flex:1;background:#FFFDF8;border:1px solid var(--line);border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:112px;font-weight:600;line-height:1;color:var(--ink)}
+.dark .big{color:#F3B35C}
+.sunc{color:var(--sunink)}
+.usec{color:var(--use)}
+table{font-size:28px;color:var(--ink);width:1664px}
+ul{display:flex;flex-direction:column;gap:18px;padding-left:36px}
+.barrow{display:flex;align-items:center;gap:24px;height:56px}
+.barname{width:360px;font-size:30px;color:var(--ink)}
+.barval{font-size:30px;font-weight:600;color:var(--ink);white-space:nowrap}
+.bar{height:40px;border-radius:4px;background:var(--grey)}
+.bar.sun{background:var(--sun)}
+.bar.use{background:var(--use)}
+.chart{position:relative}
+.chart p{position:absolute;margin:0;font-size:24px;line-height:1.2;white-space:nowrap;color:var(--soft)}
+.box{background:#FFFDF8;border:2px solid var(--ink);border-radius:14px;padding:26px;box-sizing:border-box;width:352px;height:196px;display:flex;flex-direction:column;gap:10px}
+.roomy table{font-size:32px}
+.roomy .barrow{height:84px}
+.roomy .bar{height:56px}
+.tight .big{font-size:96px}
+.tight .card{padding:26px 32px}
+.tight .barrow{height:50px}
+.code{background:var(--ink);border-radius:14px;padding:32px;box-sizing:border-box;flex:1}
+.code p{font-family:'JetBrains Mono','Courier New',monospace;font-size:26px;line-height:1.5;color:#F8F6F0}
+
+html,body{height:100%;margin:0;background:#0E1926;overflow:hidden}
+#scena{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden}
+section.widoczny{visibility:visible}
+a{color:inherit}
+table{border-collapse:collapse;table-layout:fixed}
+th,td{text-align:left;padding:.35em .6em;border-bottom:1px solid var(--line)}
+th{font-weight:600;border-bottom:2px solid var(--ink)}
+.box{flex:1 1 0;width:auto}
+nav{position:fixed;right:12px;bottom:12px;display:flex;gap:6px;align-items:center;padding:6px;border-radius:10px;background:#0E1926D9;color:#F8F6F0;font:16px Inter,Arial,sans-serif;transition:opacity .3s}
+nav button,nav a{min-width:44px;height:44px;padding:0 12px;border:0;border-radius:7px;background:#2A3B50;color:#F8F6F0;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+nav button:hover,nav a:hover{background:#3B5170}
+nav :focus-visible{outline:3px solid #F3B35C}
+nav span{min-width:64px;text-align:center}
+.cicho nav{opacity:0}
+.cicho{cursor:none}
+@media (max-width:600px){nav{left:12px;justify-content:center}}
+@page{size:1920px 1080px;margin:0}
+@media print{html,body{height:auto;overflow:visible;background:none}nav{display:none}#scena{position:static;transform:none!important;height:auto}section{position:relative;visibility:visible;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}section:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<main id="scena">
+<section id="tytul" class="dark" lang="pl">
+<div style="flex:1"></div>
+<h1>Prognoza produkcji i zużycia energii w domu z fotowoltaiką i&nbsp;pompą ciepła</h1>
+<p class="lead">Projekt dyplomowy, kurs Data Scientist Online + AI</p>
+<div style="flex:1"></div>
+<p>Marcin Bętkowski<br>Ostatnia aktualizacja: 29 grudnia 2026</p>
+</section>
+<section id="problem" class="" lang="pl">
+<h2>Problem</h2>
+<p class="lead">Dom nie ma magazynu energii. Nadwyżka z paneli trafia do sieci, a wieczorem i zimą energię trzeba z niej pobierać.</p>
+<div class="row">
+<div class="card"><p class="big sunc">31%</p><p>własnej produkcji dom zużył bezpośrednio w 2025 r.</p></div>
+<div class="card"><p class="big usec">19%</p><p>zużycia domu pokryły w tym czasie panele</p></div>
+</div>
+<div class="row">
+<div class="col"><h3>Pytanie</h3><p>Ile energii instalacja wyprodukuje jutro, a ile zużyje dom?</p></div>
+<div class="col"><h3>Kryterium sukcesu</h3><p>Błąd wyraźnie mniejszy niż w prognozie naiwnej</p></div>
+</div>
+<p class="foot">2</p>
+</section>
+<section id="dane" class="" lang="pl">
+<h2>Dane</h2>
+<table>
+<tr><th style="width:26%">Źródło</th><th style="width:44%">Zawartość</th><th style="width:30%">Zakres</th></tr>
+<tr><td>SMA, ok. 8 kWp</td><td>dzienna produkcja</td><td>06.2020–12.2026, 2322 dni</td></tr>
+<tr><td>Energa</td><td>godzinowy pobór i oddanie energii</td><td>11.2024–12.2026, 18 505 godzin</td></tr>
+<tr><td>Pompa ciepła</td><td>temperatura na zewnątrz, w domu i wody</td><td>10.2020–12.2026, 50 288 godzin</td></tr>
+<tr><td>Open-Meteo</td><td>temperatura, nasłonecznienie, chmury, śnieg</td><td>04.2020–12.2026, co godzinę</td></tr>
+<tr><td>Faktury</td><td>odczyty liczników w kWh</td><td>03.2021–11.2026, 36 okresów</td></tr>
+<tr><td>Afore, 7 kWp</td><td>produkcja drugiej instalacji</td><td>11.2026–12.2026</td></tr>
+</table>
+<h3>Najważniejsze problemy z jakością</h3>
+<p>16 błędnych odczytów licznika SMA, 51 brakujących dni produkcji, 398 pustych plików z pompy ciepła. Dane z faktur i licznika godzinowego są zgodne z dokładnością do 0,05 kWh.</p>
+<h3>Przykładowy dzień: 29.06.2026</h3>
+<p>28,5°C, nasłonecznienie 7,0 kWh/m², produkcja SMA 40,6 kWh</p>
+<p class="foot">3</p>
+</section>
+<section id="eda" class="" lang="pl">
+<h2>Analiza danych: produkcja i zużycie mijają się w czasie</h2>
+<div class="row" style="gap:64px">
+<div class="col"><h3>Średni dzień w miesiącu [kWh]</h3><p class="small"><b class="sunc">pomarańczowy: produkcja SMA</b>, <b class="usec">niebieski: zużycie domu</b></p><div class="chart" style="width:800px;height:450px"><svg style="position:absolute;left:0;top:0" width="800" height="410" viewBox="0 0 800 410" aria-label="Średnia dzienna produkcja i zużycie w kolejnych miesiącach. Produkcja jest największa w czerwcu, zużycie w styczniu."><line x1="50" y1="400" x2="800" y2="400" stroke="#D5CFC0" stroke-width="1"/><line x1="50" y1="273" x2="800" y2="273" stroke="#D5CFC0" stroke-width="1"/><line x1="50" y1="147" x2="800" y2="147" stroke="#D5CFC0" stroke-width="1"/><line x1="50" y1="20" x2="800" y2="20" stroke="#D5CFC0" stroke-width="1"/><rect x="62.0" y="383.9" width="23" height="16.1" fill="#E08A1E"/><rect x="87.0" y="59.5" width="23" height="340.5" fill="#2E6C9E"/><rect x="123.5" y="356.4" width="23" height="43.6" fill="#E08A1E"/><rect x="148.5" y="83.0" width="23" height="317.0" fill="#2E6C9E"/><rect x="185.0" y="286.1" width="23" height="113.9" fill="#E08A1E"/><rect x="210.0" y="194.7" width="23" height="205.3" fill="#2E6C9E"/><rect x="246.5" y="233.3" width="23" height="166.7" fill="#E08A1E"/><rect x="271.5" y="231.3" width="23" height="168.7" fill="#2E6C9E"/><rect x="308.0" y="178.0" width="23" height="222.0" fill="#E08A1E"/><rect x="333.0" y="264.3" width="23" height="135.7" fill="#2E6C9E"/><rect x="369.5" y="156.8" width="23" height="243.2" fill="#E08A1E"/><rect x="394.5" y="278.7" width="23" height="121.3" fill="#2E6C9E"/><rect x="431.0" y="183.7" width="23" height="216.3" fill="#E08A1E"/><rect x="456.0" y="285.3" width="23" height="114.7" fill="#2E6C9E"/><rect x="492.5" y="216.7" width="23" height="183.3" fill="#E08A1E"/><rect x="517.5" y="295.6" width="23" height="104.4" fill="#2E6C9E"/><rect x="554.0" y="262.8" width="23" height="137.2" fill="#E08A1E"/><rect x="579.0" y="285.8" width="23" height="114.2" fill="#2E6C9E"/><rect x="615.5" y="328.2" width="23" height="71.8" fill="#E08A1E"/><rect x="640.5" y="246.1" width="23" height="153.9" fill="#2E6C9E"/><rect x="677.0" y="372.3" width="23" height="27.7" fill="#E08A1E"/><rect x="702.0" y="167.7" width="23" height="232.3" fill="#2E6C9E"/><rect x="738.5" y="388.7" width="23" height="11.3" fill="#E08A1E"/><rect x="763.5" y="142.1" width="23" height="257.9" fill="#2E6C9E"/></svg><p style="left:0px;top:386px;width:38px;text-align:right">0</p><p style="left:0px;top:259px;width:38px;text-align:right">20</p><p style="left:0px;top:133px;width:38px;text-align:right">40</p><p style="left:0px;top:6px;width:38px;text-align:right">60</p><p style="left:56px;top:412px;width:60px;text-align:center">I</p><p style="left:118px;top:412px;width:60px;text-align:center">II</p><p style="left:179px;top:412px;width:60px;text-align:center">III</p><p style="left:240px;top:412px;width:60px;text-align:center">IV</p><p style="left:302px;top:412px;width:60px;text-align:center">V</p><p style="left:364px;top:412px;width:60px;text-align:center">VI</p><p style="left:425px;top:412px;width:60px;text-align:center">VII</p><p style="left:486px;top:412px;width:60px;text-align:center">VIII</p><p style="left:548px;top:412px;width:60px;text-align:center">IX</p><p style="left:610px;top:412px;width:60px;text-align:center">X</p><p style="left:671px;top:412px;width:60px;text-align:center">XI</p><p style="left:732px;top:412px;width:60px;text-align:center">XII</p></div></div>
+<div class="col"><h3>Zużycie a temperatura [kWh na dzień]</h3><p class="small">Średnie zużycie według temperatury dnia [°C], 770 dni</p><div class="chart" style="width:800px;height:450px"><svg style="position:absolute;left:0;top:0" width="800" height="410" viewBox="0 0 800 410" role="img" aria-label="Średnie dzienne zużycie spada z 60 kWh przy mrozie poniżej −5 stopni do 18 kWh powyżej 15 stopni."><line x1="50" y1="400.0" x2="800" y2="400.0" stroke="#D5CFC0"/><line x1="50" y1="284.0" x2="800" y2="284.0" stroke="#D5CFC0"/><line x1="50" y1="168.0" x2="800" y2="168.0" stroke="#D5CFC0"/><line x1="50" y1="52.0" x2="800" y2="52.0" stroke="#D5CFC0"/><rect x="62" y="53.160000000000025" width="80" height="346.84" fill="#2E6C9E"/><rect x="168" y="104.19999999999999" width="80" height="295.8" fill="#2E6C9E"/><rect x="274" y="160.46000000000004" width="80" height="239.53999999999996" fill="#2E6C9E"/><rect x="380" y="232.38000000000002" width="80" height="167.61999999999998" fill="#2E6C9E"/><rect x="486" y="278.78000000000003" width="80" height="121.21999999999998" fill="#2E6C9E"/><rect x="592" y="295.02" width="80" height="104.98" fill="#2E6C9E"/><rect x="698" y="294.44" width="80" height="105.55999999999999" fill="#2E6C9E"/></svg><p style="left:0;top:386.0px;width:38px;text-align:right">0</p><p style="left:0;top:270.0px;width:38px;text-align:right">20</p><p style="left:0;top:154.0px;width:38px;text-align:right">40</p><p style="left:0;top:38.0px;width:38px;text-align:right">60</p><p style="left:42px;top:19.160000000000025px;width:120px;text-align:center;color:#17263A">60</p><p style="left:42px;top:412px;width:120px;text-align:center;font-size:22px">poniżej −5</p><p style="left:148px;top:70.19999999999999px;width:120px;text-align:center;color:#17263A">51</p><p style="left:148px;top:412px;width:120px;text-align:center;font-size:22px">−5 do 0</p><p style="left:254px;top:126.46000000000004px;width:120px;text-align:center;color:#17263A">41</p><p style="left:254px;top:412px;width:120px;text-align:center;font-size:22px">0 do 5</p><p style="left:360px;top:198.38000000000002px;width:120px;text-align:center;color:#17263A">29</p><p style="left:360px;top:412px;width:120px;text-align:center;font-size:22px">5 do 10</p><p style="left:466px;top:244.78000000000003px;width:120px;text-align:center;color:#17263A">21</p><p style="left:466px;top:412px;width:120px;text-align:center;font-size:22px">10 do 15</p><p style="left:572px;top:261.02px;width:120px;text-align:center;color:#17263A">18</p><p style="left:572px;top:412px;width:120px;text-align:center;font-size:22px">15 do 20</p><p style="left:678px;top:260.44px;width:120px;text-align:center;color:#17263A">18</p><p style="left:678px;top:412px;width:120px;text-align:center;font-size:22px">ponad 20</p></div></div>
+</div>
+<p>Dzienna produkcja w czerwcu jest około 20 razy większa niż w grudniu. Poniżej 15°C każde ochłodzenie zwiększa zużycie.</p>
+<p class="foot">4</p>
+</section>
+<section id="cechy" class="roomy" lang="pl">
+<h2>Przygotowanie cech</h2>
+<table>
+<tr><th style="width:36%">Cecha</th><th style="width:64%">Dlaczego została dodana</th></tr>
+<tr><td>Nasłonecznienie paneli</td><td>suma promieniowania na połać wschodnią i zachodnią, ważona liczbą paneli</td></tr>
+<tr><td>Pora roku (sinus i cosinus)</td><td>31 grudnia i 1 stycznia są dla modelu sąsiednimi dniami</td></tr>
+<tr><td>Stopnie poniżej 15°C</td><td>zapotrzebowanie na ogrzewanie, także z poprzedniego dnia</td></tr>
+<tr><td>Dni wolne</td><td>w weekendy i święta domownicy inaczej używają energii</td></tr>
+<tr><td>Wiek instalacji</td><td>z tej samej ilości słońca powstaje z czasem mniej energii</td></tr>
+<tr><td>Ostatnie zużycie</td><td>poprzedni dzień, ten sam dzień tydzień wcześniej i średnia z 7 dni</td></tr>
+</table>
+<p>Błędne odczyty zastąpiono brakiem danych, a nie wartością szacunkową. Te same obliczenia cech działają w notatnikach i w API.</p>
+<p class="foot">5</p>
+</section>
+<section id="podejscie" class="" lang="pl">
+<h2>Podejście do modelowania</h2>
+<div class="row">
+<div class="card"><h3>6 modeli</h3><p>Regresja Ridge, SVR, las losowy, boosting, sieć neuronowa i średnia z trzech modeli</p></div>
+<div class="card"><h3>Punkt odniesienia</h3><p>Prognoza naiwna: jutro będzie tyle samo co dziś</p></div>
+<div class="card"><h3>Miary błędu</h3><p>MAE i RMSE w kWh na dzień, błąd sumy miesięcznej</p></div>
+</div>
+<h3>Podział danych o produkcji w czasie</h3>
+<div class="row" style="gap:8px">
+<div style="flex:6;background:#A7ADB3;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:6px"><h3>Uczenie</h3><p style="color:#17263A">06.2020 – 12.2024</p></div>
+<div style="flex:3;background:#2E6C9E;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:6px"><h3 style="color:#F8F6F0">Wybór modelu</h3><p style="color:#F8F6F0">12.2024 – 12.2025</p></div>
+<div style="flex:3;background:#E08A1E;border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:6px"><h3>Ocena końcowa</h3><p style="color:#17263A">12.2025 – 12.2026</p></div>
+</div>
+<p>Model zawsze uczy się na przeszłości i prognozuje kolejne 30 dni. Potem te dni trafiają do zbioru uczącego, a procedura się powtarza.</p>
+<p class="foot">6</p>
+</section>
+<section id="produkcja" class="tight" lang="pl">
+<h2>Wyniki: prognoza produkcji</h2>
+<p class="lead">Średni błąd bezwzględny (MAE) w ostatnim roku, kWh na dzień</p>
+<div class="row" style="gap:64px">
+<div style="width:1130px;display:flex;flex-direction:column;gap:12px">
+<div class="barrow"><p class="barname">Prognoza naiwna</p><div class="bar" style="width:533px"></div><p class="barval">5,33</p></div>
+<div class="barrow"><p class="barname">Regresja Ridge</p><div class="bar" style="width:215px"></div><p class="barval">2,15</p></div>
+<div class="barrow"><p class="barname">Sieć neuronowa</p><div class="bar" style="width:197px"></div><p class="barval">1,97</p></div>
+<div class="barrow"><p class="barname">Las losowy</p><div class="bar" style="width:192px"></div><p class="barval">1,92</p></div>
+<div class="barrow"><p class="barname"><b>Boosting</b></p><div class="bar sun" style="width:190px"></div><p class="barval">1,90 (wybrany)</p></div>
+<div class="barrow"><p class="barname">SVR</p><div class="bar" style="width:187px"></div><p class="barval">1,87</p></div>
+<div class="barrow"><p class="barname">Średnia z trzech</p><div class="bar" style="width:176px"></div><p class="barval">1,76</p></div>
+</div>
+<div class="col" style="gap:28px">
+<div class="card"><p class="big sunc">−64%</p><p>błędu względem prognozy naiwnej</p></div>
+<div class="card"><p class="big">3,2%</p><p>błędu sumy miesięcznej</p></div>
+</div>
+</div>
+<p>Boosting wybrano na podstawie wcześniejszego roku. Średnia z trzech była lepsza dopiero w roku oceny, więc zmiana wyboru podważyłaby uczciwość porównania.</p>
+<p class="foot">7</p>
+</section>
+<section id="zuzycie" class="tight" lang="pl">
+<h2>Wyniki: prognoza zużycia</h2>
+<p class="lead">Średni błąd bezwzględny (MAE) w ostatnim roku, kWh na dzień</p>
+<div class="row" style="gap:64px">
+<div style="width:1130px;display:flex;flex-direction:column;gap:12px">
+<div class="barrow"><p class="barname">Prognoza naiwna</p><div class="bar" style="width:533px"></div><p class="barval">5,33</p></div>
+<div class="barrow"><p class="barname">Boosting</p><div class="bar" style="width:438px"></div><p class="barval">4,38</p></div>
+<div class="barrow"><p class="barname">SVR</p><div class="bar" style="width:436px"></div><p class="barval">4,36</p></div>
+<div class="barrow"><p class="barname">Regresja Ridge</p><div class="bar" style="width:432px"></div><p class="barval">4,32</p></div>
+<div class="barrow"><p class="barname">Las losowy</p><div class="bar" style="width:423px"></div><p class="barval">4,23</p></div>
+<div class="barrow"><p class="barname">Sieć neuronowa</p><div class="bar" style="width:421px"></div><p class="barval">4,21</p></div>
+<div class="barrow"><p class="barname"><b>Średnia z trzech</b></p><div class="bar use" style="width:415px"></div><p class="barval">4,15 (wybrana)</p></div>
+</div>
+<div class="col" style="gap:28px">
+<div class="card"><p class="big usec">−22%</p><p>błędu względem prognozy naiwnej</p></div>
+<div class="card"><p class="big">4,3%</p><p>błędu sumy miesięcznej</p></div>
+</div>
+</div>
+<p>Zużycie trudniej przewidzieć, bo zależy też od zachowania domowników. Na fakturach z lat 2021–2024 model pogodowy odtworzył łączne zużycie z błędem 2%.</p>
+<p class="foot">8</p>
+</section>
+<section id="bledy" class="roomy" lang="pl">
+<h2>Analiza błędów: najtrudniejsze są dni pochmurne</h2>
+<div class="row" style="gap:64px">
+<div class="col"><h3>Błąd prognozy produkcji [% produkcji]</h3>
+<div class="barrow"><p class="barname" style="width:300px">Pogodne (65 dni)</p><div class="bar sun" style="width:96px"></div><p class="barval">5%</p></div>
+<div class="barrow"><p class="barname" style="width:300px">Zmienne (145)</p><div class="bar sun" style="width:200px"></div><p class="barval">10%</p></div>
+<div class="barrow"><p class="barname" style="width:300px">Pochmurne (155)</p><div class="bar sun" style="width:326px"></div><p class="barval">16%</p></div>
+<p>Największe pomyłki to zawyżone prognozy, nawet o 13 kWh, gdy lokalne chmury różniły się od danych pogodowych dla okolicy.</p></div>
+<div class="col"><h3>Wzrost błędu bez danej cechy [kWh]</h3>
+<div class="barrow"><p class="barname" style="width:300px">Suma słońca</p><div class="bar" style="width:351px"></div><p class="barval">11,0</p></div>
+<div class="barrow"><p class="barname" style="width:300px">Maksimum słońca</p><div class="bar" style="width:17px"></div><p class="barval">0,5</p></div>
+<div class="barrow"><p class="barname" style="width:300px">Godziny słońca</p><div class="bar" style="width:11px"></div><p class="barval">0,3</p></div>
+<div class="barrow"><p class="barname" style="width:300px">Opady</p><div class="bar" style="width:10px"></div><p class="barval">0,3</p></div>
+<p>Dzienna suma nasłonecznienia decyduje o prognozie. Pozostałe cechy tylko ją poprawiają.</p></div>
+</div>
+<p class="foot">9</p>
+</section>
+<section id="pompa" class="sand" lang="pl">
+<h2>Temperatura w domu i bufora a zużycie energii</h2>
+<div class="row" style="gap:64px">
+<div style="width:500px;display:flex;flex-direction:column;gap:20px"><p class="big usec">+2,1 kWh</p><p>na dzień w sezonie grzewczym, gdy w domu jest o 1°C cieplej</p><p>Przez 200 dni ogrzewania to około 430 kWh.</p></div>
+<div class="chart" style="width:1100px;height:380px"><svg style="position:absolute;left:0;top:0" width="1100" height="340" viewBox="0 0 1100 340" aria-label="Oszacowania z przedziałami ufności: dom, oba sezony 2,1 kWh, zima 2024/25 1,4 kWh i zima 2025/26 0,9 kWh, bufor 0,2 kWh. Trzy ostatnie przedziały obejmują zero."><line x1="333.0" y1="10" x2="333.0" y2="330" stroke="#D5CFC0" stroke-width="1"/><line x1="663.0" y1="10" x2="663.0" y2="330" stroke="#D5CFC0" stroke-width="1"/><line x1="828.0" y1="10" x2="828.0" y2="330" stroke="#D5CFC0" stroke-width="1"/><line x1="993.0" y1="10" x2="993.0" y2="330" stroke="#D5CFC0" stroke-width="1"/><line x1="498.0" y1="10" x2="498.0" y2="330" stroke="#17263A" stroke-width="3"/><line x1="663" y1="60" x2="976" y2="60" stroke="#2E6C9E" stroke-width="8" stroke-linecap="round"/><circle cx="844" cy="60" r="15" fill="#2E6C9E"/><line x1="382" y1="138" x2="1026" y2="138" stroke="#7A858F" stroke-width="8" stroke-linecap="round"/><circle cx="729" cy="138" r="15" fill="#7A858F"/><line x1="333" y1="216" x2="944" y2="216" stroke="#7A858F" stroke-width="8" stroke-linecap="round"/><circle cx="646" cy="216" r="15" fill="#7A858F"/><line x1="482" y1="294" x2="580" y2="294" stroke="#E08A1E" stroke-width="8" stroke-linecap="round"/><circle cx="531" cy="294" r="15" fill="#E08A1E"/></svg><p style="left:293.0px;top:344px;width:80px;text-align:center">−1</p><p style="left:623.0px;top:344px;width:80px;text-align:center">1</p><p style="left:788.0px;top:344px;width:80px;text-align:center">2</p><p style="left:953.0px;top:344px;width:80px;text-align:center">3</p><p style="left:438.0px;top:344px;width:120px;text-align:center"><b>0</b></p><p style="left:0px;top:42px;font-size:30px">Dom, oba sezony</p><p style="left:794px;top:8px;width:100px;text-align:center;color:#17263A"><b>2,1</b></p><p style="left:0px;top:120px;font-size:30px">Dom, 2024/25</p><p style="left:679px;top:86px;width:100px;text-align:center;color:#17263A"><b>1,4</b></p><p style="left:0px;top:198px;font-size:30px">Dom, 2025/26</p><p style="left:596px;top:164px;width:100px;text-align:center;color:#17263A"><b>0,9</b></p><p style="left:0px;top:276px;font-size:30px">Bufor</p><p style="left:481px;top:242px;width:100px;text-align:center;color:#17263A"><b>0,2</b></p></div>
+</div>
+<p class="small">Zmiana zużycia [kWh na dzień] po wzroście temperatury o 1°C, przedziały ufności 95%</p>
+<p>To związek widoczny w danych, a nie wynik kontrolowanej próby. W pojedynczych sezonach i dla bufora przedział obejmuje zero, dlatego wynik należy potwierdzić planowaną zmianą nastaw.</p>
+<p class="foot">10</p>
+</section>
+<section id="wdrozenie" class="" lang="pl">
+<h2>Wdrożenie: lokalne API</h2>
+<div class="row" style="gap:16px;align-items:center">
+<div class="box"><h3>Dane</h3><p class="small">Skrypt pobiera pomiary i prognozę pogody</p></div>
+<svg width="58" height="24" viewBox="0 0 58 24" style="flex:none" aria-hidden="true"><path d="M0 12H50M40 3L51 12L40 21" fill="none" stroke="#17263A" stroke-width="4"/></svg>
+<div class="box"><h3>Cechy</h3><p class="small">src/features.py, te same co w uczeniu</p></div>
+<svg width="58" height="24" viewBox="0 0 58 24" style="flex:none" aria-hidden="true"><path d="M0 12H50M40 3L51 12L40 21" fill="none" stroke="#17263A" stroke-width="4"/></svg>
+<div class="box"><h3>Modele</h3><p class="small">boosting i średnia z trzech modeli</p></div>
+<svg width="58" height="24" viewBox="0 0 58 24" style="flex:none" aria-hidden="true"><path d="M0 12H50M40 3L51 12L40 21" fill="none" stroke="#17263A" stroke-width="4"/></svg>
+<div class="box"><h3>FastAPI</h3><p class="small">Docker, walidacja Pydantic, 55 testów</p></div>
+</div>
+<div class="row">
+<div class="code"><p>POST /predict<br>{}<br><br>GET /health<br>GET /model/info</p></div>
+<div class="code" style="flex:2"><p>data: 2026-12-29<br>produkcja: 4,5 kWh<br>zużycie: 26,7 kWh, średni błąd 2,5 kWh<br>oddanie do sieci: 2,1 kWh<br>bilans: −22,2 kWh<br>pogoda: 5,1°C, zachmurzenie 96%</p></div>
+</div>
+<p>API odpowiada też na pytanie, jak zmieni się zużycie po zmianie temperatury w domu lub bufora. Odpowiedź powyżej pochodzi z próbki demo ze sztucznym zużyciem.</p>
+<p class="foot">11</p>
+</section>
+<section id="aplikacja" class="" lang="pl">
+<h2>Aplikacja: prognoza na jutro i na najbliższy rok</h2>
+<div class="row" style="gap:48px;align-items:center">
+<div class="card" style="flex:none;width:1200px;padding:28px"><div class="chart" style="width:1144px;height:429px"><svg style="position:absolute;left:0;top:0" width="1144" height="429" viewBox="0 0 1144 429" role="img" aria-label="Zużycie i produkcja od 7 grudnia 2026, od 28 grudnia prognoza do 3 stycznia 2027. Dane z próbki demo."><rect x="777.5" y="20" width="241.0" height="365" fill="#ECEFF2"/><line x1="60" y1="385.0" x2="1020" y2="385.0" stroke="#DDD8CB"/><line x1="60" y1="316.0" x2="1020" y2="316.0" stroke="#DDD8CB"/><line x1="60" y1="247.0" x2="1020" y2="247.0" stroke="#DDD8CB"/><line x1="60" y1="178.0" x2="1020" y2="178.0" stroke="#DDD8CB"/><line x1="60" y1="109.0" x2="1020" y2="109.0" stroke="#DDD8CB"/><line x1="60" y1="40.0" x2="1020" y2="40.0" stroke="#DDD8CB"/><polyline points="70.0,120.7 104.5,149.7 139.0,131.8 173.5,189.7 208.0,208.4 242.5,149.0 277.0,112.4 311.5,94.5 346.0,103.5 380.5,161.4 415.0,178.7 449.5,180.1 484.0,178.7 518.5,169.0 553.0,164.9 587.5,153.8 622.0,169.7 656.5,199.4 691.0,175.2 725.5,183.5 760.0,189.7" fill="none" stroke="#2E6C9E" stroke-width="4"/><polyline points="794.5,181.4 829.0,200.8 863.5,202.8 898.0,202.1 932.5,169.7 967.0,158.0 1001.5,180.1" fill="none" stroke="#2E6C9E" stroke-width="4" stroke-dasharray="10 7"/><circle cx="70.0" cy="120.7" r="5" fill="#2E6C9E"/><circle cx="104.5" cy="149.7" r="5" fill="#2E6C9E"/><circle cx="139.0" cy="131.8" r="5" fill="#2E6C9E"/><circle cx="173.5" cy="189.7" r="5" fill="#2E6C9E"/><circle cx="208.0" cy="208.4" r="5" fill="#2E6C9E"/><circle cx="242.5" cy="149.0" r="5" fill="#2E6C9E"/><circle cx="277.0" cy="112.4" r="5" fill="#2E6C9E"/><circle cx="311.5" cy="94.5" r="5" fill="#2E6C9E"/><circle cx="346.0" cy="103.5" r="5" fill="#2E6C9E"/><circle cx="380.5" cy="161.4" r="5" fill="#2E6C9E"/><circle cx="415.0" cy="178.7" r="5" fill="#2E6C9E"/><circle cx="449.5" cy="180.1" r="5" fill="#2E6C9E"/><circle cx="484.0" cy="178.7" r="5" fill="#2E6C9E"/><circle cx="518.5" cy="169.0" r="5" fill="#2E6C9E"/><circle cx="553.0" cy="164.9" r="5" fill="#2E6C9E"/><circle cx="587.5" cy="153.8" r="5" fill="#2E6C9E"/><circle cx="622.0" cy="169.7" r="5" fill="#2E6C9E"/><circle cx="656.5" cy="199.4" r="5" fill="#2E6C9E"/><circle cx="691.0" cy="175.2" r="5" fill="#2E6C9E"/><circle cx="725.5" cy="183.5" r="5" fill="#2E6C9E"/><circle cx="760.0" cy="189.7" r="5" fill="#2E6C9E"/><circle cx="794.5" cy="181.4" r="5" fill="#2E6C9E"/><circle cx="829.0" cy="200.8" r="5" fill="#2E6C9E"/><circle cx="863.5" cy="202.8" r="5" fill="#2E6C9E"/><circle cx="898.0" cy="202.1" r="5" fill="#2E6C9E"/><circle cx="932.5" cy="169.7" r="5" fill="#2E6C9E"/><circle cx="967.0" cy="158.0" r="5" fill="#2E6C9E"/><circle cx="1001.5" cy="180.1" r="5" fill="#2E6C9E"/><polyline points="70.0,362.2 104.5,342.2 139.0,341.5 173.5,356.7 208.0,351.2 242.5,345.0 277.0,381.6 311.5,385.0 346.0,384.3 380.5,360.2 415.0,324.3 449.5,342.9 484.0,336.7 518.5,340.8 553.0,360.9 587.5,371.2 622.0,358.8 656.5,370.5 691.0,375.3 725.5,333.9 760.0,351.9" fill="none" stroke="#E08A1E" stroke-width="4"/><polyline points="794.5,367.8 829.0,353.9 863.5,365.7 898.0,365.0 932.5,338.1 967.0,342.2 1001.5,339.5" fill="none" stroke="#E08A1E" stroke-width="4" stroke-dasharray="10 7"/><circle cx="70.0" cy="362.2" r="5" fill="#E08A1E"/><circle cx="104.5" cy="342.2" r="5" fill="#E08A1E"/><circle cx="139.0" cy="341.5" r="5" fill="#E08A1E"/><circle cx="173.5" cy="356.7" r="5" fill="#E08A1E"/><circle cx="208.0" cy="351.2" r="5" fill="#E08A1E"/><circle cx="242.5" cy="345.0" r="5" fill="#E08A1E"/><circle cx="277.0" cy="381.6" r="5" fill="#E08A1E"/><circle cx="311.5" cy="385.0" r="5" fill="#E08A1E"/><circle cx="346.0" cy="384.3" r="5" fill="#E08A1E"/><circle cx="380.5" cy="360.2" r="5" fill="#E08A1E"/><circle cx="415.0" cy="324.3" r="5" fill="#E08A1E"/><circle cx="449.5" cy="342.9" r="5" fill="#E08A1E"/><circle cx="484.0" cy="336.7" r="5" fill="#E08A1E"/><circle cx="518.5" cy="340.8" r="5" fill="#E08A1E"/><circle cx="553.0" cy="360.9" r="5" fill="#E08A1E"/><circle cx="587.5" cy="371.2" r="5" fill="#E08A1E"/><circle cx="622.0" cy="358.8" r="5" fill="#E08A1E"/><circle cx="656.5" cy="370.5" r="5" fill="#E08A1E"/><circle cx="691.0" cy="375.3" r="5" fill="#E08A1E"/><circle cx="725.5" cy="333.9" r="5" fill="#E08A1E"/><circle cx="760.0" cy="351.9" r="5" fill="#E08A1E"/><circle cx="794.5" cy="367.8" r="5" fill="#E08A1E"/><circle cx="829.0" cy="353.9" r="5" fill="#E08A1E"/><circle cx="863.5" cy="365.7" r="5" fill="#E08A1E"/><circle cx="898.0" cy="365.0" r="5" fill="#E08A1E"/><circle cx="932.5" cy="338.1" r="5" fill="#E08A1E"/><circle cx="967.0" cy="342.2" r="5" fill="#E08A1E"/><circle cx="1001.5" cy="339.5" r="5" fill="#E08A1E"/></svg><p style="left:0;top:371.0px;width:46px;text-align:right">0</p><p style="left:0;top:302.0px;width:46px;text-align:right">10</p><p style="left:0;top:233.0px;width:46px;text-align:right">20</p><p style="left:0;top:164.0px;width:46px;text-align:right">30</p><p style="left:0;top:95.0px;width:46px;text-align:right">40</p><p style="left:0;top:26.0px;width:46px;text-align:right">50</p><p style="left:1032px;top:165.07px;font-weight:600;color:#2E6C9E">zużycie</p><p style="left:1032px;top:324.46px;font-weight:600;color:#9A5200">produkcja</p><p style="left:30.0px;top:394px;width:80px;text-align:center">07.12</p><p style="left:168.0px;top:394px;width:80px;text-align:center">11.12</p><p style="left:306.0px;top:394px;width:80px;text-align:center">15.12</p><p style="left:444.0px;top:394px;width:80px;text-align:center">19.12</p><p style="left:582.0px;top:394px;width:80px;text-align:center">23.12</p><p style="left:720.0px;top:394px;width:80px;text-align:center">27.12</p><p style="left:858.0px;top:394px;width:80px;text-align:center">31.12</p><p style="left:786.5px;top:24px">prognoza</p></div><p class="small">Pomiary i prognoza [kWh na dzień], próbka demo ze sztucznym zużyciem</p></div>
+<div class="col" style="gap:28px">
+<div><h3 class="sunc">Prognoza</h3><p>Dzień, miesiąc, kwartał i rok</p></div>
+<div><h3 class="usec">Co jeśli</h3><p>Inna temperatura w domu lub buforze</p></div>
+<div><h3>Rozliczenie</h3><p>Energia oddana, odebrana i kupiona</p></div>
+</div>
+</div>
+<p>Dane pobiera jeden przycisk. Po 60 nowych dniach można nauczyć modele od nowa. Nowy model zastępuje obecny tylko wtedy, gdy ma mniejszy błąd na ostatnich 30 dniach.</p>
+<p class="foot">12</p>
+</section>
+<section id="greenit" class="" lang="pl">
+<h2>Green IT: dokładność a czas obliczeń</h2>
+<table>
+<tr><th style="width:34%">Model produkcji</th><th style="width:22%;text-align:right">MAE [kWh]</th><th style="width:22%;text-align:right">Czas [s]</th><th style="width:22%;text-align:right">Czas względem Ridge</th></tr>
+<tr><td>Regresja Ridge</td><td style="text-align:right">2,15</td><td style="text-align:right">0,1</td><td style="text-align:right">1×</td></tr>
+<tr style="background:#FBE3C0"><td><b>Boosting (wybrany)</b></td><td style="text-align:right"><b>1,90</b></td><td style="text-align:right"><b>3,2</b></td><td style="text-align:right"><b>28×</b></td></tr>
+<tr><td>Las losowy</td><td style="text-align:right">1,92</td><td style="text-align:right">6,4</td><td style="text-align:right">55×</td></tr>
+<tr><td>Sieć neuronowa</td><td style="text-align:right">1,97</td><td style="text-align:right">8,5</td><td style="text-align:right">73×</td></tr>
+<tr><td>Średnia z trzech</td><td style="text-align:right">1,76</td><td style="text-align:right">11,9</td><td style="text-align:right">102×</td></tr>
+</table>
+<div class="row">
+<div class="col"><h3>Świadomy wybór</h3><p>Boosting jest dokładniejszy niż Ridge o 0,25 kWh, a liczy się prawie 4 razy krócej niż średnia z trzech.</p></div>
+<div class="col"><h3>Oszczędniejszy kod</h3><p>Wczesne zatrzymanie sieci neuronowej, 12 zestawów zamiast pełnej siatki, obraz python:3.11-slim</p></div>
+</div>
+<p class="foot">13</p>
+</section>
+<section id="wnioski" class="" lang="pl">
+<h2>Wnioski</h2>
+<div class="row">
+<div class="card"><h3 class="sunc">Produkcja: błąd mniejszy o 64%</h3><p>1,90 kWh wobec 5,33 w prognozie naiwnej. Suma miesięczna z błędem 3,2%.</p></div>
+<div class="card"><h3 class="usec">Zużycie: błąd mniejszy o 22%</h3><p>4,15 kWh wobec 5,33 w prognozie naiwnej. Suma miesięczna z błędem 4,3%.</p></div>
+</div>
+<div class="row" style="gap:64px">
+<div class="col"><h3>Co było trudne</h3><ul><li>Dane z sześciu źródeł o różnych krokach czasu</li><li>Luki i błędy, które wyglądały jak pomiary</li><li>Spadek wydajności instalacji z upływem lat</li></ul></div>
+<div class="col"><h3>Ograniczenia</h3><ul><li>Dane z jednego domu</li><li>Błędy policzone na rzeczywistej pogodzie, z prognozą będą większe</li><li>Zabrudzone panele SMA, produkcja Afore tylko szacowana</li></ul></div>
+</div>
+<p class="foot">14</p>
+</section>
+<section id="dalej" class="" lang="pl">
+<h2>Następne kroki</h2>
+<div class="row">
+<div class="card"><h3>Mycie paneli</h3><p>Zapisanie daty i porównanie produkcji przed myciem i po nim pokaże, ile energii zabiera brud.</p></div>
+<div class="card"><h3>Próba nastaw pompy</h3><p>Zmiana temperatury bufora na przemian co dwa tygodnie pozwoli zmierzyć rzeczywisty wpływ.</p></div>
+</div>
+<div class="row">
+<div class="card"><h3>Model dla Afore</h3><p>Po roku pracy nowa instalacja będzie miała dane na własny model.</p></div>
+<div class="card"><h3>Prognoza godzinowa</h3><p>Wskaże godziny, w których warto włączyć pralkę lub grzanie wody.</p></div>
+</div>
+<p class="foot">15</p>
+</section>
+<section id="pytania" class="dark" lang="pl">
+<div style="flex:1"></div>
+<h1>Dziękuję, zapraszam do pytań</h1>
+<p class="lead">Demo: <a target="_blank" rel="noopener" href="https://energia-pv-demo.streamlit.app"><span style="color:#F3B35C">energia-pv-demo.streamlit.app</span></a></p>
+<p class="lead">Repozytorium i filmy: <a target="_blank" rel="noopener" href="https://github.com/Nicram1980/energia-pv"><span style="color:#F3B35C">github.com/Nicram1980/energia-pv</span></a></p>
+<div style="flex:1"></div>
+</section>
+</main>
+<nav aria-label="Sterowanie prezentacją">
+<button id="wstecz" aria-label="Poprzedni slajd">←</button><span id="numer" aria-live="polite"></span><button id="dalej-przycisk" aria-label="Następny slajd">→</button>
+<button id="ekran">Pełny ekran</button><a href="prezentacja.pdf">PDF</a>
+</nav>
+<script>
+const slajdy = [...document.querySelectorAll('section')], scena = document.getElementById('scena');
+let nr = 0, zegar;
+function pokaz(n) {
+  nr = Math.max(0, Math.min(slajdy.length - 1, n));
+  slajdy.forEach((s, i) => s.classList.toggle('widoczny', i === nr));
+  document.getElementById('numer').textContent = (nr + 1) + ' / ' + slajdy.length;
+  history.replaceState(null, '', '#' + (nr + 1));
+}
+function dopasuj() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  scena.style.transform = `scale(${k}) translate(-50%, -50%)`;
+}
+function ekran() {
+  const e = document.documentElement;
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (e.requestFullscreen) e.requestFullscreen().catch(() => {});
+}
+function ruch() {
+  document.body.classList.remove('cicho');
+  clearTimeout(zegar);
+  zegar = setTimeout(() => document.fullscreenElement && document.body.classList.add('cicho'), 2500);
+}
+document.getElementById('wstecz').onclick = () => pokaz(nr - 1);
+document.getElementById('dalej-przycisk').onclick = () => pokaz(nr + 1);
+document.getElementById('ekran').onclick = e => { ekran(); e.target.blur(); };
+if (!document.documentElement.requestFullscreen) document.getElementById('ekran').hidden = true;
+scena.onclick = e => { if (!e.target.closest('a')) pokaz(nr + 1); };
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('button, a')) return;
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); pokaz(nr + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); pokaz(nr - 1); }
+  else if (e.key === 'Home') pokaz(0);
+  else if (e.key === 'End') pokaz(slajdy.length - 1);
+  else if (e.key.toLowerCase() === 'f') ekran();
+});
+let x0 = null;
+addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive: true});
+addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) pokaz(nr + (d < 0 ? 1 : -1)); });
+addEventListener('mousemove', ruch);
+document.addEventListener('fullscreenchange', ruch);
+addEventListener('resize', dopasuj);
+addEventListener('hashchange', () => pokaz((parseInt(location.hash.slice(1)) || 1) - 1));
+dopasuj();
+pokaz((parseInt(location.hash.slice(1)) || 1) - 1);
+</script>
+</body>
+</html>
