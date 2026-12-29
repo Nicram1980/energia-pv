@@ -3,6 +3,8 @@
 ## Opis
 Projekt prognozuje dzienną produkcję energii z paneli fotowoltaicznych i dzienne zużycie energii w domu ogrzewanym pompą ciepła. Wykorzystuje ponad sześć lat danych z rzeczywistej instalacji, dane pogodowe i odczyty z faktur. Wynikiem jest lokalne API oraz aplikacja, która pokazuje historię i prognozę na najbliższe dni.
 
+**Film z działania aplikacji (81 s):** [aplikacja na komputerze](demo/film/aplikacja_komputer.mp4). Zużycie energii w filmie jest sztuczne, a produkcja i pogoda są rzeczywiste.
+
 ## Problem
 Instalacja nie ma magazynu energii, dlatego nadwyżka produkcji trafia do sieci, a niedobór jest z niej pobierany. W 2025 r. dom zużył bezpośrednio 31% własnej produkcji, co pokryło 19% zapotrzebowania. Prognoza pozwala zaplanować pracę urządzeń na dni z większą produkcją.
 
