@@ -4,14 +4,11 @@
 Projekt prognozuje dzienną produkcję energii z paneli fotowoltaicznych i dzienne zużycie energii w domu ogrzewanym pompą ciepła. Wykorzystuje ponad sześć lat danych z rzeczywistej instalacji, dane pogodowe i odczyty z faktur. Wynikiem jest lokalne API oraz aplikacja, która pokazuje historię i prognozę na najbliższe dni.
 
 ### Filmy z działania aplikacji
+Kliknięcie obrazka otwiera film w przeglądarce, bez pobierania.
 
-**Na komputerze (81 s)**
-
-[Pobierz film](demo/film/aplikacja_komputer.mp4)
-
-**Na telefonie, wersja online (65 s)**
-
-[Pobierz film](demo/film/aplikacja_telefon.mp4)
+| Na komputerze (81 s) | Na telefonie, wersja online (65 s) |
+|---|---|
+| [![Film: aplikacja na komputerze](docs/komputer.jpg)](https://nicram1980.github.io/energia-pv/#komputer) | [![Film: aplikacja na telefonie](docs/telefon.jpg)](https://nicram1980.github.io/energia-pv/#telefon) |
 
 Zużycie energii w filmach jest sztuczne, a produkcja i pogoda są rzeczywiste.
 
