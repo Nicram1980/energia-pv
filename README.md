@@ -3,7 +3,17 @@
 ## Opis
 Projekt prognozuje dzienną produkcję energii z paneli fotowoltaicznych i dzienne zużycie energii w domu ogrzewanym pompą ciepła. Wykorzystuje ponad sześć lat danych z rzeczywistej instalacji, dane pogodowe i odczyty z faktur. Wynikiem jest lokalne API oraz aplikacja, która pokazuje historię i prognozę na najbliższe dni.
 
-**Film z działania aplikacji (81 s):** [aplikacja na komputerze](demo/film/aplikacja_komputer.mp4). Zużycie energii w filmie jest sztuczne, a produkcja i pogoda są rzeczywiste.
+### Filmy z działania aplikacji
+
+**Na komputerze (81 s)**
+
+[Pobierz film](demo/film/aplikacja_komputer.mp4)
+
+**Na telefonie, wersja online (65 s)**
+
+[Pobierz film](demo/film/aplikacja_telefon.mp4)
+
+Zużycie energii w filmach jest sztuczne, a produkcja i pogoda są rzeczywiste.
 
 ## Problem
 Instalacja nie ma magazynu energii, dlatego nadwyżka produkcji trafia do sieci, a niedobór jest z niej pobierany. W 2025 r. dom zużył bezpośrednio 31% własnej produkcji, co pokryło 19% zapotrzebowania. Prognoza pozwala zaplanować pracę urządzeń na dni z większą produkcją.
@@ -149,7 +159,7 @@ curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -
 
 **Aplikacja:**
 ```bash
-python -m streamlit run app/aplikacja.py
+python -m streamlit run app/aplikacja.py --server.address 127.0.0.1
 ```
 W systemie Windows można uruchomić plik `START-APLIKACJA.bat`. Aplikacja pokazuje produkcję z podziałem na instalacje, zużycie i energię oddaną do sieci w wybranym okresie, prognozę na najbliższe dni, miesiąc, kwartał i rok, rozliczenie z siecią z kwotami kolejnych faktur oraz szacowany wpływ zmiany temperatury w domu i bufora. Po zebraniu 60 nowych dni pozwala nauczyć modele na nowszych danych. Nowy model zastępuje obecny tylko wtedy, gdy ma mniejszy błąd na ostatnich 30 dniach, a modele z projektu pozostają bez zmian. Działa także bez danych źródłowych, na próbce z folderu `demo`, w której zużycie energii jest sztuczne. Użycie z własnymi danymi opisano w pliku [INSTRUKCJA.md](INSTRUKCJA.md).
 

@@ -7,7 +7,7 @@ Wymagany jest Python 3.11 lub nowszy (sprawdzono na 3.14).
 
 ```bash
 pip install -r requirements.txt
-python -m streamlit run app/aplikacja.py
+python -m streamlit run app/aplikacja.py --server.address 127.0.0.1
 ```
 
 W systemie Windows można uruchomić plik `START-APLIKACJA.bat`. Bez danych źródłowych dostępna jest próbka demo. Zużycie energii w tej próbce jest sztuczne.

@@ -15,5 +15,5 @@ if errorlevel 1 (
 :start
 echo Aplikacja dziala tylko na tym komputerze i otworzy sie w przegladarce.
 echo Zatrzymanie: Ctrl+C albo zamkniecie okna.
-%PY% -m streamlit run app/aplikacja.py
+%PY% -m streamlit run app/aplikacja.py --server.address 127.0.0.1
 pause

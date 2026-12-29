@@ -1,6 +1,6 @@
 """Aplikacja z prognozą produkcji i zużycia energii.
 
-Uruchomienie z folderu projektu:  python -m streamlit run app/aplikacja.py
+Uruchomienie z folderu projektu:  python -m streamlit run app/aplikacja.py --server.address 127.0.0.1
 """
 import json
 import sys
